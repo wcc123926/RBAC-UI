@@ -21,7 +21,6 @@ import {
   ListItem,
   ListItemText,
   ListItemIcon,
-  IconButton,
   Tooltip,
 } from '@mui/material';
 import {
@@ -31,6 +30,7 @@ import {
   Check as CheckIcon,
   Info as InfoIcon,
   Security as SecurityIcon,
+  Edit as EditIcon,
 } from '@mui/icons-material';
 import { useRBAC } from '../../context/RBACContext';
 import { api } from '../../services/api';

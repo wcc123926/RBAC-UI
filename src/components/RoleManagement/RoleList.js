@@ -4,7 +4,6 @@ import {
   ListItem,
   ListItemText,
   ListItemSecondaryAction,
-  IconButton,
   CircularProgress,
   Box,
   Divider,
@@ -13,14 +12,12 @@ import {
   Chip,
   Tooltip,
   Typography,
-  Collapse,
   Fade,
 } from '@mui/material';
 import {
   Edit as EditIcon,
   Delete as DeleteIcon,
   Security as SecurityIcon,
-  Update as UpdateIcon,
   CheckCircle as SuccessIcon,
 } from '@mui/icons-material';
 import ActionButton from '../Common/ActionButton';
