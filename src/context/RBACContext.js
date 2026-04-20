@@ -23,7 +23,10 @@ const getInitialState = () => {
       permissions: false,
       operations: false,
     },
-    error: null
+    error: null,
+    successMessage: null,
+    recentlyModifiedRoleId: null,
+    lastModificationTime: null,
   };
 };
 
@@ -87,6 +90,26 @@ function rbacReducer(state, action) {
       newState = {
         ...state,
         roles: state.roles.filter(role => role.id !== action.payload)
+      };
+      break;
+    case 'SET_SUCCESS_MESSAGE':
+      newState = { ...state, successMessage: action.payload };
+      break;
+    case 'CLEAR_SUCCESS_MESSAGE':
+      newState = { ...state, successMessage: null };
+      break;
+    case 'SET_RECENTLY_MODIFIED_ROLE':
+      newState = {
+        ...state,
+        recentlyModifiedRoleId: action.payload.roleId,
+        lastModificationTime: action.payload.time || Date.now(),
+      };
+      break;
+    case 'CLEAR_RECENTLY_MODIFIED_ROLE':
+      newState = {
+        ...state,
+        recentlyModifiedRoleId: null,
+        lastModificationTime: null,
       };
       break;
     default:
