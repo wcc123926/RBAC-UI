@@ -3,6 +3,7 @@ import { ThemeProvider, CssBaseline, Box } from '@mui/material';
 import { RBACProvider } from './context/RBACContext';
 import { getTheme } from './styles/theme';
 import Layout from './components/Common/Layout';
+import GlobalNotification from './components/Common/GlobalNotification';
 import Dashboard from './components/Dashboard/Dashboard';
 import UserManagement from './components/UserManagement/UserManagement';
 import RoleManagement from './components/RoleManagement/RoleManagement';
@@ -32,6 +33,7 @@ function App() {
         transition: 'background-color 0.1s ease-in-out',
       }}>
         <RBACProvider>
+          <GlobalNotification />
           <Router>
             <Layout onToggleTheme={toggleTheme} currentTheme={mode}>
               <Routes>
